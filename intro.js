@@ -150,21 +150,23 @@
     }
     order.forEach((letter,i)=>letter.delay=215+Math.floor(i/3)*235+Math.random()*100)
     const end=Math.max(...letters.map(l=>l.delay))+900
+    const sloganDuration=1100
     // Independent scale composes with the scroll transform, even on early scroll.
     const push=document.querySelector('.field').animate(
       {scale:['1','1.055']},
-      {duration:end,easing:'cubic-bezier(.22,.5,.32,1)',fill:'forwards'}
+      {duration:end+sloganDuration,easing:'cubic-bezier(.22,.5,.32,1)',fill:'forwards'}
     )
     motion.addEventListener('change',()=>push.cancel(),{once:true})
     svg.parentNode.append(canvas)
-    const start=performance.now()
-    function frame(now){
+    function frame(){
       if(motion.matches || scrollY>30)return finish()
-      const elapsed=now-start
+      const elapsed=push.currentTime
       if(elapsed>=end){
         finish()
-        slogan.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:1100,easing:'cubic-bezier(.32,0,.18,1)'})
+        const rise=slogan.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:sloganDuration,easing:'cubic-bezier(.32,0,.18,1)'})
+        // Anchor to the zoom timeline even if the last paint frame ran late.
+        rise.startTime=push.startTime+end
         return
       }
       ctx.clearRect(0,0,canvas.width,canvas.height)

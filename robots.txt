@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://straightup-studios.com/sitemap.xml

@@ -10,11 +10,18 @@ function poster(id,paint){
     ctx.fillRect(Math.floor(x),Math.floor(y),w,h)
   }
   let visible=false,last=0,hovered=false,energy=0,time=0,wind=0
-  canvas.addEventListener('pointerenter',e=>{hovered=e.pointerType!=='touch'})
+  function insideArt(e){
+    const cells=canvas.parentElement.cells
+    if(!cells)return true
+    const row=Math.floor(e.offsetY*cells.length/canvas.clientHeight)
+    const col=Math.floor(e.offsetX*cells[0].length/canvas.clientWidth)
+    return cells[row]?.[col]!=null
+  }
+  canvas.addEventListener('pointermove',e=>{hovered=e.pointerType!=='touch' && insideArt(e)})
   canvas.addEventListener('pointerleave',()=>{hovered=false})
   let lastTap=-1
   canvas.addEventListener('pointerup',e=>{
-    if(e.pointerType==='touch')lastTap=performance.now()+1400
+    if(e.pointerType==='touch' && insideArt(e))lastTap=performance.now()+1400
   })
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   function loop(now){

@@ -4,13 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STRAIGHTUP STUDIOS — Independent Games</title>
-<meta name="description" content="STRAIGHTUP STUDIOS is an indie game studio from Germany founded by music producers Razz and Twelve. Explore our games in development.">
+<meta name="description" content="Multi-platinum producers Razz and Twelve make indie games in Germany. Explore Outboom, The Last Rooftop and the studio behind them.">
 <meta name="theme-color" content="#000945">
-<link rel="icon" href="assets/icon.png">
+<link rel="canonical" href="https://straightup-studios.com/">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STRAIGHTUP STUDIOS">
+<meta property="og:title" content="STRAIGHTUP STUDIOS — Independent Games">
+<meta property="og:description" content="Multi-platinum producers Razz and Twelve make indie games in Germany. Explore Outboom, The Last Rooftop and the studio behind them.">
+<meta property="og:url" content="https://straightup-studios.com/">
+<meta property="og:image" content="https://straightup-studios.com/assets/straightup-studios.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="STRAIGHTUP STUDIOS in white pixel lettering on a deep blue grid with two floating S marks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STRAIGHTUP STUDIOS — Independent Games">
+<meta name="twitter:description" content="Multi-platinum producers Razz and Twelve make indie games in Germany. Explore Outboom, The Last Rooftop and the studio behind them.">
+<meta name="twitter:image" content="https://straightup-studios.com/assets/straightup-studios.jpg">
+<meta name="twitter:image:alt" content="STRAIGHTUP STUDIOS in white pixel lettering on a deep blue grid with two floating S marks.">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":"https://straightup-studios.com/#organization","name":"STRAIGHTUP STUDIOS","url":"https://straightup-studios.com/","logo":"https://straightup-studios.com/assets/studio-mark.png","description":"Multi-platinum producers Razz and Twelve make indie games in Germany. Explore Outboom, The Last Rooftop and the studio behind them."},
+    {"@type":"WebSite","name":"STRAIGHTUP STUDIOS","url":"https://straightup-studios.com/","inLanguage":"en","publisher":{"@id":"https://straightup-studios.com/#organization"}}
+  ]
+}
+</script>
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("entering")</script>
+<script>
+document.documentElement.classList.add("entering")
+// Replay the hero on reload, but preserve deep links and back/forward navigation.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.scrollRestoration = 'manual'
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+  addEventListener('pageshow', () => {
+    window.scrollTo({top:0, behavior:'instant'})
+    requestAnimationFrame(() => { history.scrollRestoration = 'auto' })
+  }, {once:true})
+}
+</script>
 <link rel="stylesheet" href="style.css">
-<script defer src="intro.js"></script><script defer src="art.js"></script><script defer src="site.js"></script>
+<script defer src="intro.js" onerror="document.documentElement.classList.remove('entering')"></script><script defer src="art.js"></script><script defer src="site.js"></script>
 </head>
 <body>
 <header><div class="frame bar">
@@ -20,6 +57,10 @@
 <nav id="menu" inert aria-label="Main"><div class="tiles"></div><div class="links frame">
 <a href="#home">Home</a><a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a>
 </div></nav>
+<div class="frame controls">
+<button id="sound" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
+<a href="#studio">Scroll down <svg viewBox="0 0 18 20" width="18" aria-hidden="true"><path fill="currentColor" d="M7 0h4v12h3V9h4v4h-3v3h-4v4H7v-4H3v-3H0V9h4v3h3z"/></svg></a>
+</div>
 <main>
 <section id="home">
 <div class="field"><canvas id="grid" aria-hidden="true"></canvas></div>
@@ -48,10 +89,6 @@
 </g>
 </svg></h1>
 <p>Multi-platinum music producers<br>vibe coding games.</p></div>
-<div class="frame controls">
-<button id="sound" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
-<a href="#studio">Scroll down <svg viewBox="0 0 18 20" width="18" aria-hidden="true"><path fill="currentColor" d="M7 0h4v12h3V9h4v4h-3v3h-4v4H7v-4H3v-3H0V9h4v3h3z"/></svg></a>
-</div>
 <div class="tiles wipe"></div>
 </section>
 <section class="frame" id="studio" aria-label="Studio">
@@ -59,7 +96,7 @@
 <div class="story">
 <div class="portrait"><img src="assets/portrait.webp" alt="" width="900" height="900"></div>
 <div class="copy">
-<p>We’re Razz and Twelve from <a id="global-link" aria-describedby="global-tip" href="https://www.straightup-global.com/pages/about-us" target="_blank" rel="noopener noreferrer">STRAIGHTUPGLOBAL</a>. Our production credits include songs with Gucci Mane, Offset, Lil Baby and more.</p>
+<p>We’re <a class="note-link" aria-describedby="razz-tip" href="https://www.instagram.com/razz.did.it.again/" target="_blank" rel="noopener noreferrer">Razz</a> and <a class="note-link" aria-describedby="twelve-tip" href="https://www.instagram.com/prodbytwelve/" target="_blank" rel="noopener noreferrer">Twelve</a> from <a id="global-link" class="note-link" aria-describedby="global-tip" href="https://www.straightup-global.com/pages/about-us" target="_blank" rel="noopener noreferrer">STRAIGHTUPGLOBAL</a>. Our production credits include songs with Gucci Mane, Offset, Lil Baby and more.</p>
 <p>AI helps us write the code. We obsess over the details that get lost in most vibe-coded slop.</p>
 <p>We build the games we want to play. Hope you enjoy them too :)</p>
 </div></div>
@@ -95,5 +132,7 @@
 </div>
 <p>Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir weder verpflichtet noch bereit.</p>
 </dialog>
-<div id="global-tip" role="tooltip"><span>Our music production brand. We make samples and drum kits for producers around the world.</span></div>
+<div id="razz-tip" class="note profile-note" role="tooltip"><span><img src="assets/razz.jpg" alt="" width="62" height="62"><strong>Razz</strong><small>@razz.did.it.again</small><b>1,006 followers</b><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg><span class="post-strip"><img src="assets/razz-0.webp" width="100" height="100" alt=""><img src="assets/razz-1.webp" width="100" height="100" alt=""><img src="assets/razz-2.webp" width="100" height="100" alt=""></span></span></div>
+<div id="twelve-tip" class="note profile-note" role="tooltip"><span><img src="assets/twelve.jpg" alt="" width="62" height="62"><strong>Twelve</strong><small>@prodbytwelve</small><b>13,697 followers</b><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg><span class="post-strip"><img src="assets/twelve-0.webp" width="100" height="100" alt=""><img src="assets/twelve-1.webp" width="100" height="100" alt=""><img src="assets/twelve-2.webp" width="100" height="100" alt=""></span></span></div>
+<div id="global-tip" class="note" role="tooltip"><span>Our music production brand. We make samples and drum kits for producers around the world.</span></div>
 </body></html>
