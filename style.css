@@ -63,10 +63,14 @@ body:has(.open,dialog[open]){overflow:hidden}
 #games{container-type:inline-size;--poster-gap:3cqw}
 .projects{column-gap:var(--poster-gap);margin-top:60px;align-items:start}
 .projects canvas{image-rendering:pixelated}
-.projects article :is(h3,.status){opacity:var(--caption,1)}
+.projects article :is(h3,.status,.play){opacity:var(--caption,1)}
 .projects article{container-type:inline-size}
 h3{margin:26px 0 16px}
 h3 img{height:min(36px,6.8cqw);width:auto;max-width:100%}
+.game-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.play{display:flex;align-items:center;min-height:44px;margin-block:-8px;color:var(--blue);font-weight:550;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:.2em}
+.play:focus-visible{outline-offset:2px;--caption:1}
+.play:is(:hover,:focus-visible){color:#8edfff}
 .status{display:flex;align-items:center;gap:14px;color:#b8c5ef;letter-spacing:-.02em}
 .status i{display:grid;grid-template-columns:repeat(4,6px);gap:1px}
 .status b{height:6px;background:#65c4ff;animation:spin 1.2s steps(8) infinite;animation-delay:var(--t)}
