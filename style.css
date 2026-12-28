@@ -126,6 +126,8 @@ footer{background:linear-gradient(var(--ink),transparent 40%),radial-gradient(el
   .entering .identity h1 svg,.entering .identity p{opacity:0}
 }
 .portrait,.upcoming{position:relative}
+/* Allow for independent pixel rounding of the animated canvas and its cover. */
+.reveal>canvas:first-child,.portrait>img{clip-path:inset(1px)}
 .pixel-cover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 .identity p{line-height:1.18}
 

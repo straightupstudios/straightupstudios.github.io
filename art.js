@@ -11,11 +11,11 @@ function poster(id,paint){
   }
   let visible=false,last=0,hovered=false,energy=0,time=0,wind=0
   function insideArt(e){
-    const cells=canvas.parentElement.cells
+    const cells=canvas.parentElement.coverCells
     if(!cells)return true
     const row=Math.floor(e.offsetY*cells.length/canvas.clientHeight)
     const col=Math.floor(e.offsetX*cells[0].length/canvas.clientWidth)
-    return cells[row]?.[col]!=null
+    return cells[row]?.[col]?.opacity===0
   }
   canvas.addEventListener('pointermove',e=>{hovered=e.pointerType!=='touch' && insideArt(e)})
   canvas.addEventListener('pointerleave',()=>{hovered=false})
